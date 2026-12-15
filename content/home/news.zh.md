@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 95  # Order that this section will appear.
 
 title = "最新动态"
-subtitle = "更新于：2026 年 10 月"
+subtitle = "更新于：2026 年 12 月"
 
 [design]
   # Choose how many columns the section has. Valid values: 1 or 2.
@@ -46,11 +46,13 @@ subtitle = "更新于：2026 年 10 月"
  # CSS class.
  css_class = "news-scroll"
 +++
+- *2026/12*：参与贡献 [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838)——一个包含 80 个可执行科研任务的基准，检验 AI 智能体能否改进已有方法、并让提升在隐藏输入上依然成立；由来自 50 家机构的 130 多位领域专家共同构建（[项目主页](https://rsi-exam.ai)）。
+- *2026/12*：上线[全球 AI 前沿机构地图](https://liyc.uno/global-ai-frontier-map/)——在交互式世界地图上浏览 140+ 家顶级 AI 公司与前沿研究机构，可按机构类型、国家/地区、城市、母公司与研究方向筛选。
+- *2026/12*：[PointNeXt](https://arxiv.org/abs/2206.04670) 引用量突破 1,800 次（Google Scholar 总引用 1,900+ 次）。
 - *2026/10*：新博客：[海德堡学者论坛：我一直在寻找的世外桃源](/zh/post/notes/2026-10-13-heidelberg-laureate-forum/)。
 - *2026/10*：新博客：[Perceptio 研究笔记](/zh/post/perceptio-spatial-tokens/)——让视觉语言模型先生成分割与深度 token 再作答。
 - *2026/09*：发布了[关于我的报道、论文与社交媒体的双语核实索引](/zh/press/)——88 条，每条附原文依据（[博客](/zh/post/verified-press-index/)）。
 - *2026/09*: 入选海德堡桂冠论坛（HLF）青年研究者，获 Carl-Zeiss-Stiftung Abbe Grant（前 3%），德国海德堡。
-- *2026/09*: [PointNeXt](https://arxiv.org/abs/2206.04670) 引用量突破 1,680 次（Google Scholar 总引用 1,770+ 次）。
 - *2026/03*: [Perceptio](https://arxiv.org/abs/2603.18795) 发布 arXiv 预印本，探索通过空间 token 生成增强视觉语言模型的感知能力。
 - *2025/11*: 完成在 [Amazon Science](https://www.amazon.science/) Prime Video 团队的应用科学家研究实习。
 - *2025*: [3DCoMPaT++](https://arxiv.org/abs/2310.18511) 被 IEEE TPAMI 接收。

@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 25  # Right after Research: recent news near the top.
 
 title = "News"
-subtitle = "Last updated: October 2026"
+subtitle = "Last updated: December 2026"
 
 [design]
   # Choose how many columns the section has. Valid values: 1 or 2.
@@ -46,11 +46,13 @@ subtitle = "Last updated: October 2026"
  # CSS class.
  css_class = "news-scroll"
 +++
+- *2026/12*: Contributed to [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838), a benchmark of 80 executable research tasks that tests whether AI agents can improve a working method so that the gain holds on hidden inputs, built by 130+ domain experts from 50 institutions ([project page](https://rsi-exam.ai)).
+- *2026/12*: Launched the [Global AI Frontier Map](https://liyc.uno/global-ai-frontier-map/), an interactive world map of 140+ leading AI companies and frontier research labs, filterable by type, country, city, parent company and research area.
+- *2026/12*: [PointNeXt](https://arxiv.org/abs/2206.04670) has surpassed 1,800 citations (1,900+ total citations on Google Scholar).
 - *2026/10*: New blog post: [Heidelberg Laureate Forum — the hidden paradise I had been looking for](/post/notes/2026-10-13-heidelberg-laureate-forum/), a week with 200 young mathematicians and computer scientists and 20+ laureates.
 - *2026/10*: New [research note on Perceptio](/post/perceptio-spatial-tokens/): letting a VLM emit segmentation and depth tokens before it answers.
 - *2026/09*: Published a [verified bilingual index of all press, papers and social posts about me](/press/) — 88 items, each with quoted evidence ([blog post](/post/verified-press-index/)).
 - *2026/09*: Selected as a Young Researcher at the Heidelberg Laureate Forum (HLF) and awarded the Carl-Zeiss-Stiftung Abbe Grant (Top 3%) in Heidelberg, Germany.
-- *2026/09*: [PointNeXt](https://arxiv.org/abs/2206.04670) has surpassed 1,680 citations (1,770+ total citations on Google Scholar).
 - *2026/03*: [Perceptio](https://arxiv.org/abs/2603.18795), a perception-enhanced VLM for spatial token generation, released as an arXiv preprint.
 - *2025/11*: Completed an Applied Scientist Research Internship at [Amazon Science](https://www.amazon.science/), Prime Video.
 - *2025*: [3DCoMPaT++](https://arxiv.org/abs/2310.18511) accepted to IEEE TPAMI.

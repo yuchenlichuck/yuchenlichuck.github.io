@@ -500,7 +500,7 @@
     });
   }
 
-  // Initial greeting (waits for homepage intro if active)
+  // Initial greeting
   function initialGreet() {
     setTimeout(function () {
       if (state.minimized) return;
@@ -508,11 +508,7 @@
       say(pick(T.lines.greet), 5500);
     }, 1100);
   }
-  if (document.documentElement.classList.contains('intro-on')) {
-    document.addEventListener('liyc:intro-done', initialGreet, { once: true });
-  } else {
-    initialGreet();
-  }
+  initialGreet();
 
   // ---- Drawing Helpers ----
   function roundRect(ctx, x, y, w, h, r) {

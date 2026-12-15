@@ -69,7 +69,7 @@ interests:
   - item: 3DCoMPaT++
     works: <a target="_blank" href="https://arxiv.org/abs/2310.18511">TPAMI</a>
   - item: 递归自我改进（RSI）
-    works: 关注通过迭代提升自身能力的人工智能系统。
+    works: <a target="_blank" href="https://arxiv.org/abs/2612.12838">RSI-Exam 1.0</a> 贡献者 / 评测 AI 智能体自我改进能力的基准
   
 # 简介下方的关键数字。`stat` 从 data/scholar.json 读取（scripts/update_scholar.py 每周更新）；`value` 为固定文字。
 highlights:

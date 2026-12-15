@@ -69,7 +69,7 @@ interests:
   - item: 3DCoMPaT++
     works: <a target="_blank" href="https://arxiv.org/abs/2310.18511">TPAMI</a>
   - item: Recursive Self-Improvement (RSI)
-    works: Interested in AI systems that iteratively improve their own capabilities.
+    works: Contributor to <a target="_blank" href="https://arxiv.org/abs/2612.12838">RSI-Exam 1.0</a>, a benchmark for AI agents that improve their own methods
   
 # Key numbers shown under the bio. `stat` pulls a live number from data/scholar.json
 # (refreshed weekly by scripts/update_scholar.py); `value` is fixed text.

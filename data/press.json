@@ -156,6 +156,36 @@
    "ev_zh": "收录于其 2026 年 10 月发表的双语随笔《海德堡学者论坛：我一直在寻找的世外桃源》及个人主页荣誉列表（Carl-Zeiss-Stiftung Abbe Grant，前 3%）。"
   },
   {
+   "id": "a_rsi",
+   "type": "academic",
+   "lang": "en",
+   "date": "2026-12-08",
+   "plat": "arxiv",
+   "outlet": "arXiv · cs.AI",
+   "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+   "sum_en": "Contributor, one of 146 authors (first author Xinyu Ye). A benchmark of 80 executable research tasks in six domains, contributed by 130+ domain experts from 50 institutions: an agent has up to 12 hours to improve a working method, then a sealed verifier runs it once on hidden inputs.",
+   "sum_zh": "贡献者，146 位作者之一（第一作者 Xinyu Ye）。包含六大领域 80 个可执行科研任务的基准，由来自 50 家机构的 130 多位领域专家贡献：智能体最多有 12 小时改进一个可用的方法，随后由封闭验证器在隐藏输入上只运行一次。",
+   "url": "https://arxiv.org/abs/2612.12838",
+   "links": [
+    {
+     "l": "Project Page",
+     "u": "https://rsi-exam.ai"
+    },
+    {
+     "l": "GitHub",
+     "u": "https://github.com/aiming-lab/RSI-Exam"
+    },
+    {
+     "l": "Hugging Face",
+     "u": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0"
+    }
+   ],
+   "status": "verified",
+   "ev_en": "Author list on arXiv (submitted 8 Dec 2026; Yuchen Li is author 53 of 146, MBZUAI among the listed institutions); listed on his Scholar profile.",
+   "ev_zh": "arXiv 作者列表（2026-12-08 提交；Yuchen Li 为 146 位作者中的第 53 位，MBZUAI 在所列机构中）；Scholar 主页收录。",
+   "scholar": "rsiexam"
+  },
+  {
    "id": "a1",
    "type": "academic",
    "lang": "en",

@@ -20,10 +20,11 @@ DATA = ROOT / "data" / "scholar.json"
 # (lower-case, spaces removed before matching).
 TITLES = {
     "pointnext": "pointnext",
-    "compatpp": "3dcompat++",
+    "compatpp": "improvedlarge-scale3dvision",
     "compat": "compositionofmaterialsonparts",
     "fewshot": "prototypicalrandomwalks",
     "perceptio": "perceptio",
+    "rsiexam": "rsi-exam",
 }
 
 
