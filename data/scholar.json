@@ -1,15 +1,15 @@
 {
   "profile": "7MocPGkAAAAJ",
-  "updated": "2026-12-21",
+  "updated": "2027-01-01",
   "source": "Google Scholar profile, read manually; refreshed weekly by scripts/update_scholar.py when Scholar answers",
-  "citations": 1921,
+  "citations": 1956,
   "h_index": 4,
   "i10_index": 4,
   "papers": {
-    "pointnext": 1819,
+    "pointnext": 1852,
     "compatpp": 37,
-    "compat": 34,
-    "fewshot": 27,
+    "compat": 35,
+    "fewshot": 28,
     "perceptio": 3,
     "rsiexam": 1
   }

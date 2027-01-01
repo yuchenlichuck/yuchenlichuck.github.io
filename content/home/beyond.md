@@ -22,3 +22,5 @@ subtitle = "You might know me from Xiaohongshu as **the Dubai Prince** (迪拜�
 +++
 
 {{< beyond-lab >}}
+
+*Work Hard, Play Hard, El Psy Congroo!*

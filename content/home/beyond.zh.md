@@ -5,7 +5,7 @@
 widget = "blank"
 headless = false
 active = true
-weight = 25  # 中文页：紧跟「研究方向」，在「媒体与演讲」之前
+weight = 25  # 中文页：在「最新动态」和「媒体与演讲」之间
 
 title = "实验室之外"
 subtitle = "也许你在小红书上认识我——**「迪拜王子」**。在中东求学和工作多年，参加过 72 小时 AI 生存挑战，讲过脱口秀，也正在请一百位陌生人喝咖啡。"
@@ -22,3 +22,5 @@ subtitle = "也许你在小红书上认识我——**「迪拜王子」**。在�
 +++
 
 {{< beyond-lab >}}
+
+*Work Hard, Play Hard, El Psy Congroo!*

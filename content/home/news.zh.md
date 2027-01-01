@@ -6,10 +6,10 @@
 widget = "blank"  # See https://sourcethemes.com/academic/docs/page-builder/
 headless = false  # This file represents a page section.
 active = true  # Activate this widget? true/false
-weight = 95  # Order that this section will appear.
+weight = 24
 
 title = "最新动态"
-subtitle = "更新于：2026 年 12 月"
+subtitle = ""
 
 [design]
   # Choose how many columns the section has. Valid values: 1 or 2.
@@ -46,7 +46,8 @@ subtitle = "更新于：2026 年 12 月"
  # CSS class.
  css_class = "news-scroll"
 +++
-- *2026/12*：参与贡献 [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838)——一个包含 80 个可执行科研任务的基准，检验 AI 智能体能否改进已有方法、并让提升在隐藏输入上依然成立；由来自 50 家机构的 130 多位领域专家共同构建（[项目主页](https://rsi-exam.ai)）。
+- *2027/01*：我预计今年博士毕业，正在寻找美国的研究科学家和博士后职位（现场或混合办公）。如果你的团队在做空间推理、多模态模型、世界模型或生成式 AI，欢迎[联系我](#about)。
+- *2026/12*：我参与了 [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838) 的构建。它用 [80 个科研任务](https://rsi-exam.ai)检验 AI 智能体能否改进已有方法，以及改进在未见过的输入上是否依然有效。
 - *2026/12*：上线[全球 AI 前沿机构地图](https://liyc.uno/global-ai-frontier-map/)——在交互式世界地图上浏览 140+ 家顶级 AI 公司与前沿研究机构，可按机构类型、国家/地区、城市、母公司与研究方向筛选。
 - *2026/12*：[PointNeXt](https://arxiv.org/abs/2206.04670) 引用量突破 1,800 次（Google Scholar 总引用 1,900+ 次）。
 - *2026/10*：新博客：[海德堡学者论坛：我一直在寻找的世外桃源](/zh/post/notes/2026-10-13-heidelberg-laureate-forum/)。

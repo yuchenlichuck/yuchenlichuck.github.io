@@ -3,48 +3,40 @@ widget = "focused_areas"
 headless = true
 active = true
 weight = 24
-title = "Research"
+title = "Selected Research"
 subtitle = ""
 
 [advanced]
 css_class = "focused-areas-section"
 
 [[focus_areas]]
-title = "Spatially Grounded Multimodal VLMs"
+title = "Perceptio"
+topic = "Spatial reasoning"
+url = "https://liyc.uno/Perceptio/"
 media = "/media/teasers/perceptio.mp4"
-summary = "Developing perception-enhanced vision-language models that generate spatial tokens for complex 2D and 3D spatial understanding."
-highlights = [
-  { name = "Perceptio", url = "https://liyc.uno/Perceptio/", label = "Amazon Science" },
-  { name = "Spatial Reasoning", url = "", label = "2D & 3D understanding" },
-]
+summary = "Which object is closer? Perceptio generates segmentation and depth tokens before it answers."
 
 [[focus_areas]]
-title = "Controllable Video and Motion Generation"
+title = "UCanDance"
+topic = "Video generation"
+url = "/publication/underreview2026dance/"
 media = "/media/teasers/dance.mp4"
 sound = true
-summary = "Studying controllable video synthesis through long-horizon pose diffusion conditioned on music and motion structure."
-highlights = [
-  { name = "UCanDance", url = "/publication/underreview2026dance/", label = "Sony AI" },
-  { name = "Pose-conditioned Video", url = "", label = "Music & motion control" },
-]
+summary = "A diffusion model turns music into a long sequence of 2D poses that guides the dancer’s movements on screen."
 
 [[focus_areas]]
-title = "Scalable 3D Perception"
+title = "PointNeXt"
+topic = "3D perception"
+url = "https://arxiv.org/abs/2206.04670"
 media = "/media/teasers/pointnext.mp4"
-summary = "Building scalable point-cloud networks and training strategies for robust 3D object understanding and recognition."
-highlights = [
-  { name = "PointNeXt", url = "https://arxiv.org/abs/2206.04670", label = "NeurIPS 2022" },
-  { name = "Point Cloud Understanding", url = "", label = "3D recognition" },
-]
+summary = "How much can better training alone improve point cloud recognition? We tested PointNet++ before scaling it up."
 
 [[focus_areas]]
-title = "Compositional 3D Content and Datasets"
+title = "3D-CoMPaT"
+topic = "3D datasets"
+url = "https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/3631_ECCV_2022_paper.php"
 media = "/media/teasers/compat.mp4"
-summary = "Creating compositional 3D datasets and assets that support material, part, and object-level content generation and recognition."
-highlights = [
-  { name = "3D-CoMPaT", url = "https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/3631_ECCV_2022_paper.php", label = "ECCV Oral" },
-  { name = "Compositional 3D Assets", url = "", label = "Parts & materials" },
-]
+summary = "Can a model tell a wooden seat from a metal leg? Our datasets pair 3D object parts with their materials."
 +++
 
 <!-- Focused areas widget content is configured in front matter. -->

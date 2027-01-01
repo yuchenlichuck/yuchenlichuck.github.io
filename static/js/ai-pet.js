@@ -1,6 +1,6 @@
 /* ==========================================================================
    liyc.uno — "Neko-VLM" Interactive AI Kitten Pet (static/js/ai-pet.js)
-   A procedural 2.5D canvas kitten in the bottom-right corner of the homepage
+   An interactive Three.js kitten with a Canvas 2D fallback
    with spring physics, cursor-tracking eyes, petting detection, goofy/cute
    expressions, 360° point-cloud spins, UCanDance beat-synced dancing, bouncy
    hopping, and a live Computer Vision (Perceptio <seg>/<depth> + Pose Skeleton)
@@ -22,11 +22,11 @@
       minTitle: '收起小猫',
       restoreLabel: '召唤 AI 小猫 Neko',
       btns: [
-        { act: 'spin', icon: '🌀', label: '转圈' },
-        { act: 'dance', icon: '💃', label: '跳舞' },
-        { act: 'hop', icon: '🐾', label: '蹦跶' },
-        { act: 'derp', icon: '😜', label: '搞怪' },
-        { act: 'ai', icon: '✨', label: 'AI 视角' }
+        { act: 'spin', label: '转圈' },
+        { act: 'dance', label: '跳舞' },
+        { act: 'hop', label: '蹦跶' },
+        { act: 'derp', label: '搞怪' },
+        { act: 'ai', label: 'AI 视角' }
       ],
       lines: {
         greet: [
@@ -66,13 +66,13 @@
           '喵呜～在「72小时AI生存挑战」里，禹陈专门换了 15 分钟上天台撸猫呢 ♥',
           '再摸摸头，我就给你吐一串高置信度的 <seg> 小爱心 ♥'
         ],
-        aiOn: '🔍 AI 视觉模式开启：实时渲染 2D 骨骼关键点 + Perceptio 深度检测框！',
+        aiOn: 'AI 视角开启！看看我的骨骼和关键点是怎么跟着动作变化的。',
         aiOff: '🐾 已切回毛茸茸小猫模式～但我的神经网络还在后台转着呢！',
         sections: {
-          about: '👀 看到左边的头像了吗？它会从照片变成 6,600 个 3D 点云哦！',
-          'focused-areas': '🧠 这里是四大研究方向：空间 VLM、舞蹈视频生成、3D 感知与神经渲染！',
-          publications: '📄 PointNeXt 引用已经破 1,680+ 啦！快看看最新的 Perceptio 和 UCanDance～',
-          news: '🎉 最新消息：禹陈刚从德国第 13 届海德堡学者论坛（HLF）回来！',
+          about: '👀 禹陈在阿布扎比研究三维感知和动作生成。',
+          'focused-areas': '🧠 打开 UCanDance 的声音，看看舞步和节拍是怎么配合的！',
+          featured: '📄 想了解点云识别？可以从 PointNeXt 读起。',
+          news: '🎉 这里有禹陈的近况、项目和研究笔记。',
           media: '🎬 这里有五源资本《72小时AI生存挑战》纪录片和 36氪脱口秀视频！',
           beyond: '☕ 100 杯咖啡计划进行中！还有那次在天台撸猫 15 分钟的名场面 🐱'
         }
@@ -83,11 +83,11 @@
       minTitle: 'Minimize pet',
       restoreLabel: 'Wake up AI Kitty Neko',
       btns: [
-        { act: 'spin', icon: '🌀', label: 'Spin' },
-        { act: 'dance', icon: '💃', label: 'Dance' },
-        { act: 'hop', icon: '🐾', label: 'Hop' },
-        { act: 'derp', icon: '😜', label: 'Goofy' },
-        { act: 'ai', icon: '✨', label: 'AI View' }
+        { act: 'spin', label: 'Spin' },
+        { act: 'dance', label: 'Dance' },
+        { act: 'hop', label: 'Hop' },
+        { act: 'derp', label: 'Goofy' },
+        { act: 'ai', label: 'AI View' }
       ],
       lines: {
         greet: [
@@ -127,13 +127,13 @@
           'Meow~ In the 72-Hour AI Survival Challenge, Yuchen spent his reward on 15 mins of rooftop cat-petting ♥',
           'Keep petting and I will emit high-confidence <seg> heart tokens ♥'
         ],
-        aiOn: '🔍 AI Vision ON: live 2D pose keypoints + Perceptio depth bounding box!',
+        aiOn: 'AI view on! Watch the skeleton and keypoints follow my movements.',
         aiOff: '🐾 Back to fluffy kitty mode~ my neural net is still purring underneath!',
         sections: {
-          about: '👀 Notice the portrait on the left? It morphs into a 6,600-point 3D cloud!',
-          'focused-areas': '🧠 Four core research pillars: Spatial VLMs, Dance Generation, 3D Vision & Neural Rendering!',
-          publications: '📄 PointNeXt just passed 1,680+ citations! Check out Perceptio & UCanDance too~',
-          news: '🎉 Latest news: Yuchen just returned from the 13th Heidelberg Laureate Forum!',
+          about: '👀 Yuchen studies 3D perception and motion generation in Abu Dhabi.',
+          'focused-areas': '🧠 Unmute UCanDance to see how the steps follow the music!',
+          featured: '📄 Curious about point clouds? Start with PointNeXt.',
+          news: '🎉 Catch up on Yuchen’s projects and research notes here.',
           media: '🎬 Watch the 72-Hour AI Survival Challenge documentary & 36Kr stand-up here!',
           beyond: '☕ 100 Coffees in progress—plus the famous 15-minute rooftop cat break! 🐱'
         }
@@ -142,6 +142,13 @@
   };
 
   var T = I18N[zh ? 'zh' : 'en'];
+  var icons = {
+    spin: 'M4 10a8 8 0 1 1 2 8M4 4v6h6',
+    dance: 'M9 17V5l11-2v12M9 9l11-2M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M20 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
+    hop: 'M5 11l7-7 7 7M5 18l7-7 7 7M6 22h12',
+    derp: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 10l3 1M15 10h1M8 15q4 5 8 0',
+    ai: 'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M12 8l4 4-4 4-4-4z'
+  };
 
   // ---- Build DOM ----
   var root = document.createElement('aside');
@@ -151,23 +158,29 @@
 
   var html = '' +
     '<button type="button" class="neko-restore" id="neko-restore" aria-label="' + T.restoreLabel + '" title="' + T.restoreLabel + '">' +
-      '<span class="neko-restore-dot"></span>' +
-      '<span class="neko-restore-face">🐱</span>' +
-      '<span class="neko-restore-txt">Neko AI</span>' +
+      '<svg width="25" height="25" viewBox="0 0 28 28" aria-hidden="true">' +
+        '<path d="M3 14 4 3l7 5h6l7-5 1 11Q29 25 14 25T3 14Z" fill="#17293d" stroke="#58e4d4" stroke-width="1.4"/>' +
+        '<path d="m14 8 2.4 3-2.4 3-2.4-3Z" fill="#58e4d4"/><path d="M9 15v2m10-2v2" stroke="white" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M12 20q2 2 4 0" stroke="#ffadb5" stroke-width="1.5" fill="none"/></svg>' +
+      '<span class="neko-restore-txt">Neko 3D</span>' +
     '</button>' +
     '<div class="neko-card" id="neko-card">' +
       '<div class="neko-bubble" id="neko-bubble" role="status" aria-live="polite"></div>' +
       '<div class="neko-top">' +
         '<span class="neko-tag"><i class="neko-led"></i><span id="neko-tag-txt">' + T.tag + '</span></span>' +
+        '<button type="button" class="neko-min neko-zoom" aria-pressed="false" aria-label="' + (zh ? '大图模式' : 'Large view') + '">' +
+          '<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M2 7V2h5m7 7v5H9M2 2l12 12"/></svg>' +
+        '</button>' +
         '<button type="button" class="neko-min" id="neko-min" aria-label="' + T.minTitle + '" title="' + T.minTitle + '">−</button>' +
       '</div>' +
-      '<div class="neko-stage" id="neko-stage">' +
+      '<div class="neko-stage" id="neko-stage" tabindex="0" role="button" aria-label="' + (zh ? '与小猫互动' : 'Play with Neko') + '">' +
         '<canvas id="neko-canvas" width="320" height="290"></canvas>' +
       '</div>' +
-      '<div class="neko-dock" role="toolbar" aria-label="Pet actions">' +
+      '<div class="neko-hint">' + (zh ? '左右拖动旋转 · 点击互动' : 'Drag to rotate · Tap to play') + '</div>' +
+      '<div class="neko-dock" role="group" aria-label="' + (zh ? '小猫动作' : 'Pet actions') + '">' +
         T.btns.map(function (b) {
           return '<button type="button" class="neko-btn" data-act="' + b.act + '" title="' + b.label + '">' +
-            '<span class="neko-btn-ic" aria-hidden="true">' + b.icon + '</span>' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="' + icons[b.act] + '"/></svg>' +
             '<span class="neko-btn-lb">' + b.label + '</span>' +
           '</button>';
         }).join('') +
@@ -183,6 +196,7 @@
   var stageEl = document.getElementById('neko-stage');
   var canvas = document.getElementById('neko-canvas');
   var minBtn = document.getElementById('neko-min');
+  var zoomBtn = root.querySelector('.neko-zoom');
   var restoreBtn = document.getElementById('neko-restore');
   var actionBtns = root.querySelectorAll('.neko-btn');
   var ctx = canvas.getContext('2d');
@@ -190,11 +204,10 @@
   // ---- Sizing & HiDPI ----
   var CW = 164, CH = 148, dpr = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1));
   function resizeCanvas() {
-    dpr = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1));
+    dpr = Math.min(4, Math.max(2, stageEl.clientWidth * window.devicePixelRatio / CW));
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.width = CW + 'px';
-    canvas.style.height = CH + 'px';
+    if (model) model.resize(dpr);
   }
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
@@ -221,6 +234,8 @@
     scaleY: 1,
     rot: 0,                // 2D tilt
     spinAngle: 0,          // 360° turntable angle (0..2π)
+    yaw: 0,
+    dragging: false,
     hopPhase: 0,
     danceTime: 0,
     // Cursor tracking & petting
@@ -235,6 +250,35 @@
     earTwitch: 0,
     particles: []
   };
+
+  // Keep the transparent 2D canvas for particles, and for browsers without WebGL.
+  var model = null;
+  var requested3D = false;
+  function loadModel() {
+    if (requested3D) return;
+    requested3D = true;
+    import('./neko-3d.js?v=3').then(function (module) {
+      var view = module.createNeko(CW, CH, reduceMotion);
+      function show3D(enabled) {
+        model = enabled ? view : null;
+        view.canvas.hidden = !enabled;
+        cardEl.classList.toggle('has-3d', enabled);
+        resizeCanvas();
+        restoreBtn.querySelector('.neko-restore-txt').textContent = enabled ? 'Neko 3D' : 'Neko AI';
+        stageEl.setAttribute('aria-label', enabled
+          ? (zh ? '拖动或按左右键旋转，点击互动' : 'Drag or use arrow keys to rotate. Tap to play.')
+          : (zh ? '与小猫互动' : 'Play with Neko'));
+        syncToolbarUI();
+      }
+      view.canvas.addEventListener('webglcontextlost', function () { show3D(false); });
+      view.canvas.addEventListener('webglcontextrestored', function () { show3D(true); });
+      stageEl.prepend(view.canvas);
+      show3D(true);
+    }).catch(function (err) {
+      restoreBtn.querySelector('.neko-restore-txt').textContent = 'Neko AI';
+      console.info('Neko: using Canvas 2D.', err.message);
+    });
+  }
 
   // ---- Speech Bubble Controller ----
   var bubbleTimer = null;
@@ -255,16 +299,22 @@
   // ---- Particle Spawner (hearts, stars, musical notes, spatial tokens, paw puffs) ----
   function spawnParticle(kind, ox, oy) {
     var colors = ['#4ee8d6', '#0b7f78', '#f59e0b', '#fb7185', '#8b9bff'];
+    // Leave the face and the projected joints readable during a scan.
+    var token = kind === 'token';
+    var tokenX = ox < 0 ? 4 : CW - 33;
+    if (token && state.particles.some(function (p) {
+      return p.kind === 'token' && p.x === tokenX && p.life > 0.45;
+    })) return;
     state.particles.push({
       kind: kind, // 'heart' | 'star' | 'note' | 'token' | 'puff'
-      x: (CW / 2) + (ox || (Math.random() - 0.5) * 56),
-      y: (CH / 2) + (oy || (Math.random() - 0.5) * 36),
-      vx: (Math.random() - 0.5) * 42,
-      vy: -28 - Math.random() * 34,
+      x: token ? tokenX : (CW / 2) + (ox || (Math.random() - 0.5) * 56),
+      y: token ? CH / 2 : (CH / 2) + (oy || (Math.random() - 0.5) * 36),
+      vx: token ? 0 : (Math.random() - 0.5) * 42,
+      vy: token ? -40 : -28 - Math.random() * 34,
       life: 1,
       decay: 0.7 + Math.random() * 0.45,
-      size: 9 + Math.random() * 5,
-      color: pick(colors),
+      size: token ? 7 : 9 + Math.random() * 5,
+      color: token ? '#75fada' : pick(colors),
       txt: kind === 'note' ? pick(['♪', '♫', '♬']) :
            kind === 'token' ? pick(['<seg>', '<depth>', 'z=0.42', 'xyz', '0.99']) :
            kind === 'heart' ? '♥' : '✦'
@@ -280,13 +330,13 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     if (state.aiView) {
-      tagTxtEl.textContent = 'PERCEPTIO · <SEG> <DEPTH>';
+      tagTxtEl.textContent = model ? 'PERCEPTIO · 3D' : 'PERCEPTIO · 2D';
     } else if (state.mode === 'dance') {
       tagTxtEl.textContent = 'UCANDANCE · 124 BPM';
     } else if (state.mode === 'spin') {
       tagTxtEl.textContent = 'POINTNEXT · 3D SPIN';
     } else {
-      tagTxtEl.textContent = T.tag;
+      tagTxtEl.textContent = model ? (zh ? 'NEKO 3D · 视觉小猫' : 'NEKO 3D · VISION PET') : T.tag;
     }
   }
 
@@ -297,7 +347,12 @@
 
     if (act === 'ai') {
       state.aiView = !state.aiView;
-      for (var i = 0; i < 5; i++) spawnParticle('token', (Math.random() - 0.5) * 70, (Math.random() - 0.5) * 50);
+      if (state.aiView) {
+        spawnParticle('token', -1);
+        spawnParticle('token', 1);
+      } else {
+        state.particles = state.particles.filter(function (p) { return p.kind !== 'token'; });
+      }
       if (!silent) say(state.aiView ? T.lines.aiOn : T.lines.aiOff, 4600);
       syncToolbarUI();
       return;
@@ -388,7 +443,42 @@
   // Clicking on the cat stage cycles through fun actions & goofy faces
   var stageClickCycle = ['hop', 'derp', 'spin', 'dance', 'derp'];
   var stageClickIdx = 0;
+  var drag = null;
+  var moved = false;
+  stageEl.addEventListener('pointerdown', function (e) {
+    moved = false;
+    if (!model || !e.isPrimary || e.button !== 0) return;
+    if (state.expr === 'sleepy') state.expr = 'normal';
+    state.lastInteract = performance.now();
+    drag = { id: e.pointerId, x: e.clientX, angle: state.yaw };
+    stageEl.setPointerCapture(e.pointerId);
+    state.dragging = true;
+  });
+  stageEl.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x;
+    if (Math.abs(dx) < 4 && !moved) return;
+    moved = true;
+    state.yaw = drag.angle + dx * Math.PI * 2 / stageEl.clientWidth;
+    state.lastInteract = performance.now();
+  });
+  stageEl.addEventListener('lostpointercapture', function () {
+    drag = null;
+    state.dragging = false;
+  });
+  stageEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      moved = false;
+      stageEl.click();
+    } else if (model && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault();
+      state.yaw += (e.key === 'ArrowLeft' ? -1 : 1) * Math.PI / 4;
+      state.lastInteract = performance.now();
+    }
+  });
   stageEl.addEventListener('click', function () {
+    if (moved) return;
     var nextAct = stageClickCycle[stageClickIdx % stageClickCycle.length];
     stageClickIdx++;
     triggerAction(nextAct, false);
@@ -396,7 +486,7 @@
 
   // Cursor tracking across viewport + petting on the stage
   window.addEventListener('pointermove', function (e) {
-    if (state.minimized) return;
+    if (state.minimized || state.dragging) return;
     var rect = canvas.getBoundingClientRect();
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
@@ -436,15 +526,21 @@
     }
   }, { passive: true });
 
-  // Minimize / Restore. Choice persists via localStorage; on small screens the
-  // pet starts minimized so it doesn't cover page content until summoned.
+  zoomBtn.addEventListener('click', function () {
+    var large = cardEl.classList.toggle('is-large');
+    zoomBtn.setAttribute('aria-pressed', String(large));
+    resizeCanvas();
+  });
+  cardEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') minBtn.click();
+  });
+
+  // Keep the profile unobstructed until the visitor opens the pet.
   var store = {
     get: function () { try { return localStorage.getItem('neko-min'); } catch (e) { return null; } },
     set: function (v) { try { localStorage.setItem('neko-min', v); } catch (e) {} }
   };
-  var smallScreen = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
-  var minPref = store.get();
-  if (minPref === '1' || (minPref === null && smallScreen)) {
+  if (store.get() !== '0') {
     state.minimized = true;
     root.classList.add('is-minimized');
   }
@@ -454,21 +550,24 @@
     store.set('1');
     root.classList.add('is-minimized');
     bubbleEl.classList.remove('is-on');
+    restoreBtn.focus({ preventScroll: true });
   });
   restoreBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     state.minimized = false;
     store.set('0');
     root.classList.remove('is-minimized');
+    startRendering();
+    stageEl.focus({ preventScroll: true });
     state.lastInteract = performance.now();
-    triggerAction('hop', true);
+    if (!reduceMotion) triggerAction('hop', true);
     say(pick(T.lines.greet), 4500);
   });
 
   // Automatically groove along if a teaser video with sound is unmuted on the page
   document.addEventListener('volumechange', function (e) {
     var v = e.target;
-    if (v && v.tagName === 'VIDEO' && !v.muted) {
+    if (!state.minimized && !reduceMotion && v && v.tagName === 'VIDEO' && !v.muted) {
       if (state.mode !== 'dance') triggerAction('dance', false);
     }
   }, true);
@@ -494,7 +593,7 @@
       });
     }, { threshold: 0.35 });
 
-    ['about', 'focused-areas', 'publications', 'news', 'media', 'beyond'].forEach(function (id) {
+    Object.keys(T.lines.sections).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) secIO.observe(el);
     });
@@ -503,12 +602,11 @@
   // Initial greeting
   function initialGreet() {
     setTimeout(function () {
-      if (state.minimized) return;
+      if (state.minimized || state.mode !== 'idle' || reduceMotion) return;
       triggerAction('hop', true);
       say(pick(T.lines.greet), 5500);
     }, 1100);
   }
-  initialGreet();
 
   // ---- Drawing Helpers ----
   function roundRect(ctx, x, y, w, h, r) {
@@ -538,13 +636,24 @@
 
   // ---- Main Physics & Render Loop ----
   var lastTime = performance.now();
+  var frame = 0;
+  function startRendering() {
+    loadModel();
+    if (frame || document.hidden) return;
+    lastTime = performance.now();
+    frame = requestAnimationFrame(stepAndRender);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!state.minimized && !document.hidden) startRendering();
+  });
 
   function stepAndRender(now) {
-    requestAnimationFrame(stepAndRender);
+    frame = 0;
     if (state.minimized || document.hidden) {
-      lastTime = now;
       return;
     }
+    frame = requestAnimationFrame(stepAndRender);
+    if (state.mode === 'idle' && !state.dragging && now - lastTime < 32) return;
 
     var dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
@@ -693,9 +802,8 @@
     state.scaleY += (1 - state.scaleY) * Math.min(1, dt * 14);
 
     // 4. Render on Canvas
-    var isDark = body.classList.contains('dark');
-    var accent = isDark ? '#4ee8d6' : '#0b7f78';
-    var accentSoft = isDark ? 'rgba(78, 232, 214, 0.22)' : 'rgba(11, 127, 120, 0.16)';
+    var accent = '#4ee8d6';
+    var accentSoft = 'rgba(78, 232, 214, 0.22)';
 
     ctx.save();
     ctx.scale(dpr, dpr);
@@ -705,13 +813,23 @@
     var centerX = CW / 2 + state.x + hipSway * 0.45;
     var centerY = groundY + state.y;
 
+    if (model) {
+      model.render(state, ctx, { now, dt, beat, hipSway, headBob, leftPawRaise, rightPawRaise });
+    } else {
+      drawFlat(now, beat, headBob, leftPawRaise, rightPawRaise, centerX, centerY, groundY, accent);
+    }
+    drawParticles(dt, centerX, centerY, accent, accentSoft);
+    ctx.restore();
+  }
+
+  function drawFlat(now, beat, headBob, leftPawRaise, rightPawRaise, centerX, centerY, groundY, accent) {
     // ---- Ground Shadow & AI Pedestal Ring ----
     var heightFactor = Math.max(0.35, 1 - Math.abs(state.y) / 95);
     ctx.save();
     ctx.translate(CW / 2 + state.x * 0.7, groundY + 4);
     ctx.beginPath();
     ctx.ellipse(0, 0, 32 * heightFactor, 7.5 * heightFactor, 0, 0, Math.PI * 2);
-    ctx.fillStyle = isDark ? 'rgba(0, 0, 0, 0.42)' : 'rgba(16, 27, 38, 0.14)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
     ctx.fill();
 
     // Glowing AI / Dance ring on the floor
@@ -1275,14 +1393,16 @@
       ctx.fillStyle = accent;
       roundRect(ctx, bx, by - 13, 66, 12, 3);
       ctx.fill();
-      ctx.fillStyle = isDark ? '#04201c' : '#ffffff';
+      ctx.fillStyle = '#04201c';
       ctx.font = '600 8px ui-monospace, SFMono-Regular, Menlo, monospace';
       ctx.fillText('neko: 0.99', bx + 4, by - 4);
       ctx.restore();
     }
 
     ctx.restore(); // end Cat Body transform
+  }
 
+  function drawParticles(dt, centerX, centerY, accent, accentSoft) {
     // ---- Floating Particles (Hearts, Stars, Musical Notes, Tokens, Puffs) ----
     for (var i = state.particles.length - 1; i >= 0; i--) {
       var pt = state.particles[i];
@@ -1324,8 +1444,10 @@
       });
     }
 
-    ctx.restore();
   }
 
-  requestAnimationFrame(stepAndRender);
+  if (!state.minimized) {
+    startRendering();
+    initialGreet();
+  }
 })();

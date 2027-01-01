@@ -11,8 +11,7 @@ namecn: Yuchen Li
 # Is this the primary user of the site?
 superuser: true
 
-# One-line research statement shown above the bio on the homepage.
-tagline: "让模型看懂三维世界，*也让它动起来*。"
+availability: 2027 年求职中 · 美国研究岗位及博士后
 
 # Role/position
 role: 计算机视觉博士生
@@ -20,6 +19,7 @@ role: 计算机视觉博士生
 # Organizations/Affiliations
 organizations:
 - name: 穆罕默德·本·扎耶德人工智能大学（MBZUAI）
+  short: MBZUAI
   url: "https://mbzuai.ac.ae/"
 
 # Address
@@ -32,7 +32,7 @@ address:
   country: 阿联酋
 
 # Short bio (displayed in user profile at end of posts)
-bio: 李禹陈是 MBZUAI Metaverse Lab 的博士生，师从 Hao Li，研究以空间理解为基础的多模态智能。
+bio: 李禹陈是 MBZUAI 计算机视觉博士生，预计 2027 年毕业，研究视觉语言模型的空间推理、三维感知和音乐驱动的视频生成。
 
 education:
   courses:
@@ -40,7 +40,7 @@ education:
     institution: 穆罕默德·本·扎耶德人工智能大学（MBZUAI）
     link: https://mbzuai.ac.ae/
     logo: "mbzuai.png"
-    year: 2023 - 2027
+    year: 2023 - 2027（预计）
   - course: 计算机科学硕士
     institution: 阿卜杜拉国王科技大学（KAUST）
     link: https://www.kaust.edu.sa/en
@@ -57,43 +57,20 @@ education:
     logo: "nus.png"
     year: 2020
 
-interests:
-  - item: Perceptio
-    works: <a target="_blank" href="https://liyc.uno/Perceptio/">空间 token 视觉语言模型</a> / Amazon Science 实习
-  - item: UCanDance
-    works: 音乐驱动的长时序视频生成 / Sony AI
-  - item: PointNeXt
-    works: <a target="_blank" href="https://arxiv.org/abs/2206.04670">NeurIPS</a>, {pointnext}+ 次引用
-  - item: 3D-CoMPaT
-    works: <a target="_blank" href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/3631_ECCV_2022_paper.php">ECCV 口头报告</a> / 数据集
-  - item: 3DCoMPaT++
-    works: <a target="_blank" href="https://arxiv.org/abs/2310.18511">TPAMI</a>
-  - item: 递归自我改进（RSI）
-    works: <a target="_blank" href="https://arxiv.org/abs/2612.12838">RSI-Exam 1.0</a> 贡献者 / 评测 AI 智能体自我改进能力的基准
-  
 # 简介下方的关键数字。`stat` 从 data/scholar.json 读取（scripts/update_scholar.py 每周更新）；`value` 为固定文字。
 highlights:
   - stat: citations
-    label: '[Google Scholar](https://scholar.google.com/citations?user=7MocPGkAAAAJ) 总引用'
+    icon: quote-left
+    label: '[Scholar 总引用](https://scholar.google.com/citations?user=7MocPGkAAAAJ)'
   - stat: pointnext
-    label: PointNeXt 引用（NeurIPS 2022）
+    icon: cube
+    label: '[PointNeXt](https://arxiv.org/abs/2206.04670) 引用'
   - value: ECCV Oral
-    label: 3D CoMPaT，口头报告录取率 2.7%
+    icon: microphone-alt
+    label: 3D-CoMPaT · 2022
   - value: Amazon · Sony AI
-    label: 产业研究实习
-
-# 简介下方的“求职意向”卡片。
-looking_for:
-  title: 寻找 2027 年开始的研究职位
-  items:
-    - label: 职位
-      text: 研究科学家、博士后及产业研究岗位
-    - label: 方向
-      text: 多模态视觉语言模型 · 空间推理 · 世界模型 · 生成式人工智能
-    - label: 时间
-      text: 2027 年，MBZUAI 博士毕业后
-    - label: 地点
-      text: 美国（现场或混合办公）；目前在阿布扎比
+    icon: briefcase
+    label: 研究实习
 
 # Social/Academic Networking
 # For available icons, see: https://sourcethemes.com/academic/docs/widgets/#icons
@@ -134,4 +111,6 @@ social:
 
 ---
 
-我目前是 MBZUAI Metaverse Lab 的博士生，即将进入毕业阶段，师从 Hao Li，研究以空间理解为基础的多模态智能。我致力于构建能够理解与生成二维、三维、视频及四维内容的视觉语言模型与生成模型。代表作包括 [Perceptio](https://liyc.uno/Perceptio/)、[UCanDance](/zh/publication/underreview2026dance/)、[PointNeXt](https://arxiv.org/abs/2206.04670) 和 [3D-CoMPaT](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/3631_ECCV_2022_paper.php)。
+我研究如何让模型理解**三维空间**、生成**连贯的动作**。目前我在阿布扎比的 Metaverse Lab 攻读博士学位，师从 Hao Li 教授，预计 2027 年毕业。
+
+在 Amazon Science 实习时，我参与开发了 [Perceptio](https://liyc.uno/Perceptio/)，让视觉语言模型先分辨物体的轮廓和远近，再回答空间问题。在 Sony AI，我开发了 [UCanDance](/zh/publication/underreview2026dance/)，让模型跟着音乐编排动作，生成舞蹈视频。

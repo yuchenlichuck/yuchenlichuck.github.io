@@ -29,32 +29,43 @@
   weight = 40
 
 [[main]]
+  name = "More"
+  identifier = "more"
+  weight = 100
+
+[[main]]
   name = "Life"
+  parent = "more"
   url = "#beyond"
   weight = 45
 
 [[main]]
   name = "Media"
+  parent = "more"
   url = "#media"
   weight = 50
 
 [[main]]
   name = "Service"
+  parent = "more"
   url = "#service"
   weight = 60
 
 [[main]]
   name = "Awards"
+  parent = "more"
   url = "#accomplishments"
   weight = 70
 
 [[main]]
   name = "Press"
+  parent = "more"
   url = "/press/"
   weight = 80
 
 [[main]]
   name = "Albums"
+  parent = "more"
   url = "/albums/"
   weight = 85
 

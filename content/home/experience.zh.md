@@ -5,7 +5,7 @@ headless = true  # This file represents a page section.
 active = true  # Activate this widget? true/false
 weight = 85  # Order that this section will appear.
 
-title = "研究与工作经历"
+title = "教育与工作经历"
 subtitle = ""
 
 # Date format for experience
@@ -118,3 +118,5 @@ date_format = "2006/01"
   description = "带领团队利用卷积神经网络研究熔覆过程的微观组织预测建模。"
   logo = "tsinghua.png"
 +++
+
+{{< education >}}

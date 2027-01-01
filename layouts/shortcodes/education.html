@@ -1,0 +1,14 @@
+{{ with site.GetPage "/authors/admin" }}
+<ul class="education-list" aria-label="{{ i18n "education" }}">
+  {{ range .Params.education.courses }}
+  <li>
+    <a href="{{ .link }}">
+      <img src="{{ printf "img/logo/%s" .logo | relURL }}" alt="" width="40" height="40" loading="lazy">
+      <span>{{ .year }}</span>
+      <strong>{{ .course }}</strong>
+      {{ .institution }}
+    </a>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

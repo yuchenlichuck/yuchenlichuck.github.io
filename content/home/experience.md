@@ -5,7 +5,7 @@ headless = true  # This file represents a page section.
 active = true  # Activate this widget? true/false
 weight = 85  # Order that this section will appear.
 
-title = "Experience"
+title = "Education & Experience"
 subtitle = ""
 
 # Date format for experience
@@ -118,3 +118,5 @@ date_format = "Jan 2006"
   description = "Led a team to research microstructure prediction modeling of the cladding process using CNNs."
   logo = "tsinghua.png"
 +++
+
+{{< education >}}

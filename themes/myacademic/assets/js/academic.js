@@ -104,7 +104,7 @@
     //get the <a> element that was clicked, even if the <span> element that is inside the <a> element is e.target
     let targetElement = $(e.target).is('a') ? $(e.target) : $(e.target).parent();
 
-    if (targetElement.is('a') && targetElement.attr('class') != 'dropdown-toggle') {
+    if (targetElement.is('a') && !targetElement.hasClass('dropdown-toggle')) {
       $(this).collapse('hide');
     }
   });

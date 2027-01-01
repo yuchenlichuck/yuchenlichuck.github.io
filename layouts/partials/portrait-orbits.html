@@ -1,0 +1,23 @@
+<svg class="portrait-orbits" viewBox="-260 -220 520 440" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle r="162" opacity=".42"/>
+  <circle r="182" stroke-dasharray="1 5" stroke-width="3" opacity=".38"/>
+  <path d="M-250 0h500M0-215v430" opacity=".25" stroke-dasharray="3 5"/>
+  <path d="M-207-129h12m-6-6v12M194 142h12m-6-6v12M-236 64h10m-5-5v10M218-51h10m-5-5v10"/>
+  {{/* A dotted wireframe echoes the depth-map portrait without another canvas. */}}
+  <g transform="rotate(-27)" stroke-linecap="round">
+    {{ range seq 0 16 }}
+    <ellipse rx="{{ add 175 (mul . 4) }}" ry="{{ sub 168 (mul . 6) }}" opacity=".44" stroke-dasharray=".5 6" stroke-width="1.5"/>
+    {{ end }}
+    <ellipse rx="252" ry="97" opacity=".65"/>
+    <g fill="currentColor">
+      <circle cx="252" r="4"/>
+      <circle cx="-252" r="3"/>
+      <circle cx="-218" cy="-49" r="2"/>
+    </g>
+  </g>
+  <g transform="rotate(36)">
+    <ellipse rx="224" ry="106" opacity=".52"/>
+    <circle cx="-224" r="4" fill="currentColor"/>
+    <circle cx="211" cy="-36" r="3" fill="currentColor"/>
+  </g>
+</svg>

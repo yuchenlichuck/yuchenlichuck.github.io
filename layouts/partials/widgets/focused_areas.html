@@ -1,16 +1,15 @@
 {{ $page := .page }}
 
 <div class="row">
-  <div class="col-12 section-heading">
+  <div class="col-12 research-heading">
     <h1>{{ with $page.Title }}{{ . | markdownify }}{{ end }}</h1>
-    {{ with $page.Params.subtitle }}<p>{{ . | markdownify }}</p>{{ end }}
+    <a href="#featured">{{ if eq site.Language.Lang "zh" }}查看论文{{ else }}View publications{{ end }} <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
   </div>
   <div class="col-12">
     {{ if $page.Params.focus_areas }}
-    <div class="focused-areas-wrapper">
-      <div class="focused-areas-track">
-        {{ range $idx, $area := $page.Params.focus_areas }}
-        <article class="focus-area-card{{ if $area.media }} has-media{{ end }}">
+      <div class="research-grid">
+        {{ range $area := $page.Params.focus_areas }}
+        <article class="research-project">
           {{ with $area.media }}
           {{/* Looping teaser on top of the card; poster is the same file name with .jpg. */}}
           <div class="focus-area-media">
@@ -20,33 +19,12 @@
             </video>
           </div>
           {{ end }}
-          <div class="focus-area-card-header">
-            <div class="focus-area-index">{{ printf "%02d" (add $idx 1) }}</div>
-            <h3 class="focus-area-title">{{ $area.title | markdownify | emojify }}</h3>
-          </div>
+          <div class="research-topic">{{ $area.topic }}</div>
+          <h3><a href="{{ $area.url }}">{{ $area.title }} <span aria-hidden="true">&#8599;</span></a></h3>
           {{ with $area.summary }}<p class="focus-area-summary">{{ . | markdownify | emojify }}</p>{{ end }}
-
-          {{ with $area.highlights }}
-          <div class="focus-area-links">
-            {{ range . }}
-            {{ if .url }}
-            <a class="focus-area-link" href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>
-              <span class="focus-area-link-name">{{ .name | markdownify | emojify }}</span>
-              {{ with .label }}<span class="focus-area-link-label">{{ . | markdownify | emojify }}</span>{{ end }}
-            </a>
-            {{ else }}
-            <div class="focus-area-link is-static">
-              <span class="focus-area-link-name">{{ .name | markdownify | emojify }}</span>
-              {{ with .label }}<span class="focus-area-link-label">{{ . | markdownify | emojify }}</span>{{ end }}
-            </div>
-            {{ end }}
-            {{ end }}
-          </div>
-          {{ end }}
         </article>
         {{ end }}
       </div>
-    </div>
     {{ end }}
   </div>
 </div>

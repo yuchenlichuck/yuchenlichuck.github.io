@@ -25,12 +25,19 @@
     weight = 20
 
   [[zh.menu.main]]
+    name = "更多"
+    identifier = "more"
+    weight = 100
+
+  [[zh.menu.main]]
     name = "生活"
+    parent = "more"
     url = "#beyond"
     weight = 22
 
   [[zh.menu.main]]
     name = "媒体"
+    parent = "more"
     url = "#media"
     weight = 25
 
@@ -47,26 +54,31 @@
   [[zh.menu.main]]
     name = "动态"
     url = "#news"
-    weight = 50
+    weight = 21
 
   [[zh.menu.main]]
     name = "学术服务"
+    parent = "more"
     url = "#service"
     weight = 60
 
   [[zh.menu.main]]
     name = "荣誉"
+    parent = "more"
     url = "#accomplishments"
     weight = 70
 
   [[zh.menu.main]]
     name = "报道索引"
+    parent = "more"
     url = "/zh/press/"
     weight = 80
 
   [[zh.menu.main]]
     name = "摄影相册"
+    parent = "more"
     url = "/albums/"
+    params = { shared = true }
     weight = 85
 
   [[zh.menu.main]]

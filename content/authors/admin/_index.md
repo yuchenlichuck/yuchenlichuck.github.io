@@ -11,8 +11,7 @@ namecn: 李禹陈
 # Is this the primary user of the site?
 superuser: true
 
-# One-line research statement shown above the bio on the homepage.
-tagline: "I build models that see the world in 3D — *and make it move.*"
+availability: Open to US research roles in 2027
 
 # Role/position
 role: PhD Student in Computer Vision
@@ -20,6 +19,7 @@ role: PhD Student in Computer Vision
 # Organizations/Affiliations
 organizations:
 - name: Mohamed bin Zayed University of Artificial Intelligence
+  short: MBZUAI
   url: "https://mbzuai.ac.ae/"
 
 # Address
@@ -32,7 +32,7 @@ address:
   country: United Arab Emirates
 
 # Short bio (displayed in user profile at end of posts)
-bio: Yuchen Li is a final-year PhD student in the Metaverse Lab at MBZUAI, supervised by Hao Li, working on spatially grounded multimodal intelligence.
+bio: Yuchen Li is a final-year PhD student at MBZUAI. He studies spatial reasoning in vision-language models, 3D perception and music-driven video generation.
 
 education:
   courses:
@@ -40,7 +40,7 @@ education:
     institution: Mohamed bin Zayed University of Artificial Intelligence
     link: https://mbzuai.ac.ae/
     logo: "mbzuai.png"
-    year: 2023 - 2027
+    year: 2023 - 2027 (expected)
   - course: M.Sc. in Computer Science
     institution: King Abdullah University of Science and Technology
     link: https://www.kaust.edu.sa/en
@@ -57,44 +57,21 @@ education:
     logo: "nus.png"
     year: 2020
 
-interests:
-  - item: Perceptio
-    works: <a target="_blank" href="https://liyc.uno/Perceptio/">Spatial-token VLM</a> / Amazon Science internship
-  - item: UCanDance
-    works: Music-driven long-horizon video generation / Sony AI
-  - item: PointNeXt
-    works: <a target="_blank" href="https://arxiv.org/abs/2206.04670">NeurIPS</a>, {pointnext}+ citations
-  - item: 3D-CoMPaT
-    works: <a target="_blank" href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/3631_ECCV_2022_paper.php">ECCV Oral</a> / dataset
-  - item: 3DCoMPaT++
-    works: <a target="_blank" href="https://arxiv.org/abs/2310.18511">TPAMI</a>
-  - item: Recursive Self-Improvement (RSI)
-    works: Contributor to <a target="_blank" href="https://arxiv.org/abs/2612.12838">RSI-Exam 1.0</a>, a benchmark for AI agents that improve their own methods
-  
 # Key numbers shown under the bio. `stat` pulls a live number from data/scholar.json
 # (refreshed weekly by scripts/update_scholar.py); `value` is fixed text.
 highlights:
   - stat: citations
-    label: citations on [Google Scholar](https://scholar.google.com/citations?user=7MocPGkAAAAJ)
+    icon: quote-left
+    label: "[Scholar citations](https://scholar.google.com/citations?user=7MocPGkAAAAJ)"
   - stat: pointnext
-    label: for PointNeXt (NeurIPS 2022)
+    icon: cube
+    label: "[PointNeXt](https://arxiv.org/abs/2206.04670) citations"
   - value: ECCV Oral
-    label: 3D CoMPaT, 2.7% acceptance
+    icon: microphone-alt
+    label: 3D-CoMPaT · 2022
   - value: Amazon · Sony AI
-    label: industry research internships
-
-# "Open to opportunities" callout under the bio.
-looking_for:
-  title: Open to research roles starting 2027
-  items:
-    - label: Roles
-      text: Research scientist, postdoctoral and industry research positions
-    - label: Topics
-      text: Multimodal VLMs · spatial reasoning · world models · generative AI
-    - label: Start
-      text: 2027, after completing my PhD at MBZUAI
-    - label: Location
-      text: United States (on-site or hybrid); currently in Abu Dhabi
+    icon: briefcase
+    label: Research internships
 
 # Social/Academic Networking
 # For available icons, see: https://sourcethemes.com/academic/docs/widgets/#icons
@@ -135,4 +112,6 @@ social:
 
 ---
 
-I am a final-year PhD student in the Metaverse Lab at MBZUAI, supervised by Hao Li, working on spatially grounded multimodal intelligence. My research builds vision-language and generative models that understand and create 2D, 3D, video, and 4D content. My representative works include [Perceptio](https://liyc.uno/Perceptio/), [UCanDance](/publication/underreview2026dance/), [PointNeXt](https://arxiv.org/abs/2206.04670), and [3D-CoMPaT](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/3631_ECCV_2022_paper.php).
+I study how AI models perceive **3D space** and generate **motion**. I’m in my final year at the Metaverse Lab in Abu Dhabi, advised by Hao Li.
+
+At Amazon Science, I worked on [Perceptio](https://liyc.uno/Perceptio/), a vision-language model that maps out objects and depth before answering spatial questions. At Sony AI, I developed [UCanDance](/publication/underreview2026dance/) to turn music into dance videos.

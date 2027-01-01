@@ -7,8 +7,16 @@
 
     <!-- Brand and toggle get grouped for better mobile display -->
       <a class="navbar-brand" href="{{ "/" | relLangURL }}">
+        <svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none" aria-hidden="true">
+          <path d="M16 2 29 9.5v13L16 30 3 22.5v-13zM3 9.5 16 17l13-7.5M16 17v13"/>
+          <path d="M3 9.5 16 17v13L3 22.5z" fill="currentColor" fill-opacity=".2"/>
+          <path d="m9.5 5.75 13 7.5v13M22.5 5.75l-13 7.5v13" stroke-dasharray="2 2"/>
+          <circle cx="16" cy="17" r="2.2" fill="currentColor"/>
+        </svg>
         {{- if site.Params.logo -}}
         <img src="{{ printf "/img/%s" site.Params.logo | relURL }}" alt="{{ site.Title }}">
+        {{- else if eq .Lang "zh" -}}
+        {{- (site.GetPage "/authors/admin").Params.name -}}
         {{- else -}}
         {{- site.Title -}}
         {{- end -}}
@@ -49,7 +57,9 @@
           <ul class="dropdown-menu">
             {{ range .Children }}
             <li class="dropdown-item my-0 py-0 mx-0 px-0">
-              <a href="{{ .URL | relLangURL }}"{{ if $.IsHome }} data-target="{{ .URL }}"{{ end }}>
+              {{ $url := .URL | relLangURL }}
+              {{ if .Params.shared }}{{ $url = .URL | relURL }}{{ end }}
+              <a href="{{ $url }}"{{ if and $.IsHome (hasPrefix .URL "#") }} data-target="{{ .URL }}"{{ end }}>
                 {{- .Pre -}}<span>{{ .Name | safeHTML }}</span>{{- .Post -}}
               </a>
             </li>
@@ -115,14 +125,14 @@
 
         {{ if site.Params.search.engine }}
         <li class="nav-item">
-          <a class="nav-link js-search" href="#"><i class="fas fa-search" aria-hidden="true"></i></a>
+          <a class="nav-link js-search" href="#" aria-label="{{ if eq .Lang "zh" }}搜索{{ else }}Search{{ end }}"><i class="fas fa-search" aria-hidden="true"></i></a>
         </li>
         {{ end }}
 
 
         {{ if site.Params.day_night }}
         <li class="nav-item">
-          <a class="nav-link js-dark-toggle" href="#"><i class="fas fa-moon" aria-hidden="true"></i></a>
+          <a class="nav-link js-dark-toggle" href="#" aria-label="{{ if eq .Lang "zh" }}切换明暗模式{{ else }}Toggle dark mode{{ end }}"><i class="fas fa-moon" aria-hidden="true"></i></a>
         </li>
         {{ end }}
 

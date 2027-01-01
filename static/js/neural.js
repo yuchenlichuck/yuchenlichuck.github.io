@@ -124,17 +124,15 @@
 
   // ---- portrait: photo first, then it lifts into a beating 3D point cloud ----
   // Each point keeps the colour of its pixel in the photo; depth comes from a monocular
-  // depth map (Depth Anything V2) shipped next to the photo. Timeline:
-  //   photo (1.6 s) → dense dots under the photo → photo fades → dots shrink, background
-  //   thins out, the face extrudes in depth, the cloud sways and pulses on a ~96 bpm beat.
+  // depth map (Depth Anything V2) shipped next to the photo. Only animate on request.
   // Cursor tilts the cloud and pushes points aside; click / tap toggles back to the photo.
   var img = document.querySelector('#profile img.portrait, .wg-about img.portrait');
   if (!img || reduce) return;                                     // reduced motion: the photo stays as is
 
-  var wrap = document.createElement('div');
+  var wrap = document.createElement('button');
+  wrap.type = 'button';
   wrap.className = 'pc-wrap is-photo';
-  wrap.setAttribute('role', 'button');
-  wrap.setAttribute('tabindex', '0');
+  wrap.disabled = true;
   img.parentNode.insertBefore(wrap, img);
   wrap.appendChild(img);
   var cv = document.createElement('canvas');
@@ -142,10 +140,11 @@
   wrap.insertBefore(cv, img);
   var cap = document.createElement('span');
   cap.className = 'pc-cap';
-  wrap.parentNode.insertBefore(cap, wrap.nextSibling);
+  wrap.appendChild(cap);
   var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
-  wrap.setAttribute('aria-label', zh ? '切换照片与点云' : 'Toggle photo / point cloud');
-  wrap.title = zh ? '点击切换：照片 ↔ 点云' : 'Click: photo ↔ point cloud';
+  var viewCloud = zh ? '查看三维点云' : 'View point cloud';
+  var viewPhoto = zh ? '查看照片' : 'View photo';
+  cap.textContent = viewCloud;
 
   var ctx = cv.getContext('2d');
   var dpr = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1));
@@ -188,7 +187,7 @@
       (p.bg ? bg : fg).push(p);
     }
     all = bg.concat(fg);
-    cap.textContent = all.length.toLocaleString('en-US') + (zh ? ' 个点 · 单目深度' : ' pts · monocular depth');
+    wrap.title = all.length.toLocaleString('en-US') + (zh ? ' 个点 · 单目深度' : ' points · monocular depth');
   }
 
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -265,9 +264,7 @@
     try { build(grab(img), dep ? grab(dep) : null); } catch (err) { return; }   // tainted canvas → keep the photo
     resize();
     t0 = performance.now();
-    wrap.classList.add('pc-on');
-    kick();
-    setTimeout(toCloud, 1600);
+    wrap.disabled = false;
   }
 
   var ready = (img.complete && img.naturalWidth) ? Promise.resolve() : new Promise(function (r) { img.addEventListener('load', r); });
@@ -278,9 +275,10 @@
   function setMouse(e) { var r = wrap.getBoundingClientRect(); mouse.x = (e.clientX - r.left) / r.width * W; mouse.y = (e.clientY - r.top) / r.height * H; mouse.in = true; }
   wrap.addEventListener('pointermove', setMouse, { passive: true });
   wrap.addEventListener('pointerleave', function () { mouse.x = mouse.y = -1e4; mouse.in = false; });
-  function toggle() { if (target > 0.5) toPhoto(); else toCloud(); }
-  wrap.addEventListener('click', toggle);
-  wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  wrap.addEventListener('click', function () {
+    if (target > 0.5) toPhoto(); else toCloud();
+    cap.textContent = target === 1 ? viewPhoto : viewCloud;
+  });
   document.addEventListener('visibilitychange', function () { running = !document.hidden; kick(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; kick(); }).observe(wrap);

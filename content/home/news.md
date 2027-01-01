@@ -9,7 +9,7 @@ active = true  # Activate this widget? true/false
 weight = 25  # Right after Research: recent news near the top.
 
 title = "News"
-subtitle = "Last updated: December 2026"
+subtitle = ""
 
 [design]
   # Choose how many columns the section has. Valid values: 1 or 2.
@@ -46,7 +46,8 @@ subtitle = "Last updated: December 2026"
  # CSS class.
  css_class = "news-scroll"
 +++
-- *2026/12*: Contributed to [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838), a benchmark of 80 executable research tasks that tests whether AI agents can improve a working method so that the gain holds on hidden inputs, built by 130+ domain experts from 50 institutions ([project page](https://rsi-exam.ai)).
+- *2027/01*: I expect to finish my PhD this year and am looking for research scientist and postdoctoral positions in the US (on-site or hybrid). I’d love to [hear from teams](#about) working on spatial reasoning, multimodal models, world models or generative AI.
+- *2026/12*: I contributed to [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838). Its [80 research tasks](https://rsi-exam.ai) test whether an AI agent can improve a working method and keep those gains on unseen inputs.
 - *2026/12*: Launched the [Global AI Frontier Map](https://liyc.uno/global-ai-frontier-map/), an interactive world map of 140+ leading AI companies and frontier research labs, filterable by type, country, city, parent company and research area.
 - *2026/12*: [PointNeXt](https://arxiv.org/abs/2206.04670) has surpassed 1,800 citations (1,900+ total citations on Google Scholar).
 - *2026/10*: New blog post: [Heidelberg Laureate Forum — the hidden paradise I had been looking for](/post/notes/2026-10-13-heidelberg-laureate-forum/), a week with 200 young mathematicians and computer scientists and 20+ laureates.
